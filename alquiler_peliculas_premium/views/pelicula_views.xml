@@ -1,0 +1,114 @@
+<odoo>
+    <record id="view_alquiler_pelicula_tree" model="ir.ui.view">
+        <field name="name">alquiler.pelicula.tree</field>
+        <field name="model">alquiler.pelicula.premium</field>
+        <field name="arch" type="xml">
+            <tree string="Listado de Películas" decoration-info="num_alquileres &gt; 5" decoration-muted="num_alquileres == 0">
+                <field name="name"/>
+                <field name="fecha_estreno"/>
+                <field name="presupuesto" sum="Valor Total de Catálogo (€)"/>
+                <field name="num_alquileres" string="Nº Alquileres Totales"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_alquiler_pelicula_form" model="ir.ui.view">
+        <field name="name">alquiler.pelicula.form</field>
+        <field name="model">alquiler.pelicula.premium</field>
+        <field name="arch" type="xml">
+            <form string="Ficha de la Película">
+                <sheet>
+                    <field name="imagen_portada" widget="image" class="oe_avatar" options="{'size': [90, 130]}"/>
+                    
+                    <div class="oe_title">
+                        <label for="name" string="Título de la Obra Audiovisual"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. El Padrino, Pulp Fiction..."/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Información Técnica y Lanzamiento" name="info_tecnica">
+                            <field name="fecha_estreno"/>
+                        </group>
+                        <group string="Métricas Financieras y Explotación" name="info_economica">
+                            <field name="presupuesto"/>
+                            <field name="num_alquileres" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Elenco y Reparto (Actores)" name="reparto_actores">
+                            <field name="actor_ids" widget="many2many_tags" placeholder="Asigne los actores principales..."/>
+                        </page>
+                        <page string="Historial de Transacciones (Alquileres)" name="historial_alquileres">
+                            <field name="alquiler_ids" readonly="1">
+                                <tree>
+                                    <field name="name" string="Código Ticket"/>
+                                    <field name="cliente_id"/>
+                                    <field name="fecha_inicio"/>
+                                    <field name="fecha_devolucion"/>
+                                    <field name="estado_alquiler" widget="badge" decoration-success="estado_alquiler == 'devuelto'" decoration-warning="estado_alquiler == 'activo'"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_alquiler_pelicula_kanban" model="ir.ui.view">
+        <field name="name">alquiler.pelicula.kanban</field>
+        <field name="model">alquiler.pelicula.premium</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="num_alquileres"/>
+                <field name="imagen_portada"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record_has_image_fill">
+                            <div class="o_kanban_image_fill_left d-none d-md-block" 
+                                 t-attf-style="background-image: url('#{kanban_image('alquiler.pelicula.premium', 'imagen_portada', record.id.raw_value)}')"/>
+                            
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title" style="font-size: 16px;">
+                                    <field name="name"/>
+                                </strong>
+                                <div class="o_kanban_record_bottom mt-3">
+                                    <div class="oe_kanban_bottom_left">
+                                        <span class="badge badge-info">Catálogo Premium</span>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <span class="badge badge-pill badge-success">
+                                            <t t-esc="record.num_alquileres.value"/> Préstamos
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_alquiler_pelicula" model="ir.actions.act_window">
+        <field name="name">Películas de Catálogo</field>
+        <field name="res_model">alquiler.pelicula.premium</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Haga clic aquí para registrar la primera película en el sistema Premium.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_alquiler_pelicula" 
+              name="Películas" 
+              parent="menu_videoclub_catalogos_sub" 
+              action="action_alquiler_pelicula" 
+              sequence="10"/>
+</odoo>

@@ -1,0 +1,16 @@
+<odoo>
+    <data noupdate="1">
+        <record id="actor_premium_demo" model="alquiler.actor.premium">
+            <field name="name">Harrison Ford</field>
+            <field name="nacionalidad">Estadounidense</field>
+            <field name="rango_popularidad">star</field>
+        </record>
+
+        <record id="pelicula_premium_demo" model="alquiler.pelicula.premium">
+            <field name="name">La guerra de las galaxias</field>
+            <field name="fecha_estreno">1977-01-22</field>
+            <field name="presupuesto">6000000</field>
+            <field name="actor_ids" eval="[(4, ref('actor_premium_demo'))]"/>
+        </record>
+    </data>
+</odoo>

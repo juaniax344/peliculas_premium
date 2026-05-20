@@ -1,0 +1,20 @@
+{
+    'name': 'Alquiler de Películas Premium',
+    'version': '16.0.1.0.0',
+    'category': 'Entertainment',
+    'summary': 'Gestión avanzada de videoclub con restricciones y control de estados',
+    'depends': ['base', 'web'],
+    'data': [
+        'security/groups.xml',
+        'security/ir.model.access.csv',
+        'data/demo_data.xml',
+        'views/menus_views.xml',
+        'views/pelicula_views.xml',
+        'views/actor_views.xml',
+        'views/alquiler_views.xml',
+        'reports/report_alquiler.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'AGPL-3',
+}

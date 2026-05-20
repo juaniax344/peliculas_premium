@@ -1,0 +1,58 @@
+<odoo>
+    <record id="view_alquiler_registro_tree" model="ir.ui.view">
+        <field name="name">alquiler.registro.tree</field>
+        <field name="model">alquiler.registro.premium</field>
+        <field name="arch" type="xml">
+            <tree string="Registros de Alquiler">
+                <field name="name"/>
+                <field name="cliente_id"/>
+                <field name="pelicula_id"/>
+                <field name="fecha_inicio"/>
+                <field name="fecha_devolucion"/>
+                <field name="estado_alquiler" widget="badge" decoration-success="estado_alquiler == 'devuelto'" decoration-warning="estado_alquiler == 'activo'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_alquiler_registro_form" model="ir.ui.view">
+        <field name="name">alquiler.registro.form</field>
+        <field name="model">alquiler.registro.premium</field>
+        <field name="arch" type="xml">
+            <form string="Operación de Alquiler">
+                <header>
+                    <field name="estado_alquiler" widget="statusbar" statusbar_visible="activo,devuelto"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Código de Operación"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. ALQ-001"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Asignación">
+                            <field name="cliente_id"/>
+                            <field name="pelicula_id"/>
+                        </group>
+                        <group string="Plazos Temporales">
+                            <field name="fecha_inicio"/>
+                            <field name="fecha_devolucion"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_alquiler_registro" model="ir.actions.act_window">
+        <field name="name">Gestión de Préstamos</field>
+        <field name="res_model">alquiler.registro.premium</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_alquiler_registro" 
+              name="Alquileres Activos" 
+              parent="menu_videoclub_operaciones_sub" 
+              action="action_alquiler_registro" 
+              sequence="10"/>
+</odoo>

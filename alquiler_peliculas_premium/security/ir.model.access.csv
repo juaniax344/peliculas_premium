@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pel_usr,alquiler.pelicula.usr,model_alquiler_pelicula_premium,group_videoclub_usuario,1,0,0,0
+access_pel_adm,alquiler.pelicula.adm,model_alquiler_pelicula_premium,group_videoclub_admin,1,1,1,1
+access_act_usr,alquiler.actor.usr,model_alquiler_actor_premium,group_videoclub_usuario,1,0,0,0
+access_act_adm,alquiler.actor.adm,model_alquiler_actor_premium,group_videoclub_admin,1,1,1,1
+access_reg_usr,alquiler.registro.usr,model_alquiler_registro_premium,group_videoclub_usuario,1,1,1,0
+access_reg_adm,alquiler.registro.adm,model_alquiler_registro_premium,group_videoclub_admin,1,1,1,1

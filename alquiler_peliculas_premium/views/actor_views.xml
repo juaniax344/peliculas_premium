@@ -1,0 +1,55 @@
+<odoo>
+    <record id="view_alquiler_actor_tree" model="ir.ui.view">
+        <field name="name">alquiler.actor.tree</field>
+        <field name="model">alquiler.actor.premium</field>
+        <field name="arch" type="xml">
+            <tree string="Listado de Actores">
+                <field name="name"/>
+                <field name="nacionalidad"/>
+                <field name="rango_popularidad" widget="badge" decoration-danger="rango_popularidad == 'star'" decoration-info="rango_popularidad == 'mainstream'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_alquiler_actor_form" model="ir.ui.view">
+        <field name="name">alquiler.actor.form</field>
+        <field name="model">alquiler.actor.premium</field>
+        <field name="arch" type="xml">
+            <form string="Ficha del Actor/Actriz">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Nombre del Artista"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Marlon Brando"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Datos Personales">
+                            <field name="nacionalidad"/>
+                        </group>
+                        <group string="Clasificación en la Industria">
+                            <field name="rango_popularidad"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Filmografía Registrada">
+                            <field name="pelicula_ids" widget="many2many_tags" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_alquiler_actor" model="ir.actions.act_window">
+        <field name="name">Actores y Reparto</field>
+        <field name="res_model">alquiler.actor.premium</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_alquiler_actor" 
+              name="Actores" 
+              parent="menu_videoclub_catalogos_sub" 
+              action="action_alquiler_actor" 
+              sequence="20"/>
+</odoo>

@@ -1,0 +1,60 @@
+<odoo>
+    <record id="action_report_ticket_alquiler" model="ir.actions.report">
+        <field name="name">Ticket de Alquiler Premium</field>
+        <field name="model">alquiler.registro.premium</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">alquiler_peliculas_premium.report_ticket_template</field>
+        <field name="report_file">alquiler_peliculas_premium.report_ticket_template</field>
+        <field name="binding_model_id" ref="model_alquiler_registro_premium"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_ticket_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="padding: 30px; font-family: 'Helvetica';">
+                        <div class="row" style="border-bottom: 2px solid #000; padding-bottom: 15px; margin-bottom: 20px;">
+                            <div class="col-6">
+                                <h3>VIDEOCLUB PREMIUM IAXlab</h3>
+                            </div>
+                            <div class="col-6 text-right">
+                                <h4>TICKET: <span t-field="o.name"/></h4>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <strong>DATOS DEL SOCIO:</strong><br/>
+                                <span t-field="o.cliente_id.name"/><br/>
+                                <span t-field="o.cliente_id.email"/>
+                            </div>
+                            <div class="col-6 text-right">
+                                <strong>DATOS DEL PRÉSTAMO:</strong><br/>
+                                <strong>Fecha Emisión:</strong> <span t-field="o.fecha_inicio"/><br/>
+                                <strong>Límite Retorno:</strong> <span t-field="o.fecha_devolucion"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <table class="table table-striped mt-4">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Concepto / Obra Alquilada</th>
+                                    <th>Estado de la Entrega</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong><span t-field="o.pelicula_id.name"/></strong></td>
+                                    <td><span t-field="o.estado_alquiler"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-5 text-center" style="font-size: 11px; color: #666;">
+                            <p>Por favor, retorne la cinta antes de la fecha límite para evitar penalizaciones en su ficha de abonado.</p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

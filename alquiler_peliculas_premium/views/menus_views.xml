@@ -1,0 +1,5 @@
+<odoo>
+    <menuitem id="menu_videoclub_premium_root" name="Videoclub Premium" sequence="10"/>
+    <menuitem id="menu_videoclub_catalogos_sub" name="Catálogos y Archivos" parent="menu_videoclub_premium_root" sequence="1" groups="alquiler_peliculas_premium.group_videoclub_admin"/>
+    <menuitem id="menu_videoclub_operaciones_sub" name="Operaciones Comerciales" parent="menu_videoclub_premium_root" sequence="2"/>
+</odoo>

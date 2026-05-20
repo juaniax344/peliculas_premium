@@ -1,0 +1,19 @@
+<odoo>
+    <record id="module_category_alquiler_premium" model="ir.module.category">
+        <field name="name">Videoclub Operaciones Premium</field>
+        <field name="description">Derechos de seguridad para la gestión de material audiovisual</field>
+    </record>
+
+    <record id="group_videoclub_usuario" model="res.groups">
+        <field name="name">Taquillero / Operador (Estándar)</field>
+        <field name="category_id" ref="module_category_alquiler_premium"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_videoclub_admin" model="res.groups">
+        <field name="name">Gerente / Administrador</field>
+        <field name="category_id" ref="module_category_alquiler_premium"/>
+        <field name="implied_ids" eval="[(4, ref('group_videoclub_usuario'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>
